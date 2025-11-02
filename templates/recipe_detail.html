@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ recipe.name }}</h1>
+
+<p><strong>Category:</strong> {{ recipe.category }}</p>
+<p><strong>Ingredients:</strong></p>
+<p>{{ recipe.ingredients }}</p>
+
+<p><strong>Steps:</strong></p>
+<p>{{ recipe.steps }}</p>
+
+<a href="{% url 'Recipe_list' %}" class="btn btn-secondary">Back to list</a>
+<a href="{% url 'delete_recipe' recipe.pk %}" class="btn btn-danger"
+   onclick="return confirm('Are you sure you want to delete this recipe?');">Delete</a>
+{% endblock %}
